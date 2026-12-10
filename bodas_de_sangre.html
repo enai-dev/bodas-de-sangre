@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodas de Sangre · Web de Estudio</title>
+<style>
+  :root{
+    --bg:#14100e;
+    --bg2:#1b1512;
+    --card:#211a16;
+    --card2:#2a211c;
+    --text:#f1e7da;
+    --muted:#b8a898;
+    --accent:#c0392b;
+    --accent2:#e05a4a;
+    --gold:#d4a373;
+    --green:#3f8f5f;
+    --line:#3a2d25;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:Georgia,'Times New Roman',serif;
+    background:
+      radial-gradient(1200px 600px at 50% -200px, #3a1f1a 0%, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  header{
+    text-align:center;
+    padding:60px 20px 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  header h1{
+    font-size:clamp(2rem,5vw,3.4rem);
+    margin:0 0 10px;
+    letter-spacing:2px;
+    color:#fff;
+    text-shadow:0 0 30px rgba(192,57,43,.5);
+  }
+  header h1 span{color:var(--accent2);}
+  header p{
+    color:var(--muted);
+    font-style:italic;
+    margin:0;
+    font-size:1.05rem;
+  }
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    background:rgba(20,16,14,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:.85rem;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    transition:.2s;
+    font-family:system-ui,sans-serif;
+  }
+  nav a:hover{color:#fff;border-color:var(--accent);background:rgba(192,57,43,.2);}
+  main{max-width:1000px;margin:0 auto;padding:40px 20px 80px;}
+
+  h2.section{
+    font-size:1.9rem;
+    margin:60px 0 10px;
+    color:#fff;
+    border-left:5px solid var(--accent);
+    padding-left:16px;
+  }
+  p.section-sub{color:var(--muted);margin:0 0 28px;padding-left:21px;font-style:italic;}
+
+  /* ---------- TARJETAS DE CUADRO ---------- */
+  details.cuadro{
+    background:linear-gradient(160deg,var(--card),var(--bg2));
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:18px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  details.cuadro[open]{border-color:#5a3a30;}
+  details.cuadro summary{
+    cursor:pointer;
+    list-style:none;
+    padding:20px 24px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:1.25rem;
+    font-weight:bold;
+    color:#fff;
+    transition:.2s;
+    user-select:none;
+  }
+  details.cuadro summary::-webkit-details-marker{display:none;}
+  details.cuadro summary:hover{background:rgba(192,57,43,.12);}
+  .num{
+    flex:0 0 auto;
+    width:40px;height:40px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-size:.95rem;
+    font-family:system-ui,sans-serif;
+    box-shadow:0 0 18px rgba(192,57,43,.6);
+  }
+  .arrow{margin-left:auto;color:var(--accent2);transition:.3s;font-size:.9rem;}
+  details[open] .arrow{transform:rotate(90deg);}
+  .cuerpo{padding:0 24px 26px;}
+
+  .bloque{margin:22px 0 0;}
+  .bloque h4{
+    font-family:system-ui,sans-serif;
+    font-size:.78rem;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    margin:0 0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .bloque h4::before{content:"";width:14px;height:2px;background:var(--accent);display:inline-block;}
+  .b-reconocer h4{color:var(--gold);}
+  .b-reconocer h4::before{background:var(--gold);}
+  .b-temas h4{color:#e58f5e;}
+  .b-lengua h4{color:#8fb8e0;}
+  .b-lengua h4::before{background:#8fb8e0;}
+  .b-simbolos h4{color:#c79ee0;}
+  .b-simbolos h4::before{background:#c79ee0;}
+
+  .reconocer-txt{
+    background:rgba(212,163,115,.08);
+    border-left:3px solid var(--gold);
+    padding:14px 16px;
+    border-radius:0 8px 8px 0;
+    margin:0;
+  }
+  ul.lista{margin:0;padding-left:0;list-style:none;}
+  ul.lista li{
+    background:var(--card2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:9px;
+    font-size:.97rem;
+  }
+  ul.lista li b{color:#fff;}
+  ul.lista li .porque{color:var(--muted);display:block;font-size:.9rem;margin-top:3px;}
+  .clave{
+    display:block;
+    font-family:system-ui,sans-serif;
+    font-size:.72rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--accent2);
+    margin-bottom:5px;
+  }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-box{
+    background:linear-gradient(160deg,#241a16,#1a1412);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:22px;
+  }
+  .preg{
+    display:flex;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .preg:last-of-type{border-bottom:none;}
+  .pnum{
+    flex:0 0 32px;height:32px;
+    display:grid;place-items:center;
+    border-radius:8px;
+    background:var(--card2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:system-ui,sans-serif;
+    font-size:.85rem;
+  }
+  .ptext{flex:1;}
+  .ptext p{margin:0 0 10px;}
+  .btns{display:flex;gap:8px;}
+  .btns button{
+    font-family:system-ui,sans-serif;
+    font-size:.85rem;
+    font-weight:700;
+    padding:7px 20px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--card2);
+    color:var(--text);
+    cursor:pointer;
+    transition:.15s;
+  }
+  .btns button:hover:not(:disabled){border-color:var(--accent2);transform:translateY(-1px);}
+  .btns button:disabled{cursor:default;opacity:.55;}
+  .btns button.ok{background:var(--green);border-color:var(--green);color:#fff;opacity:1;}
+  .btns button.ko{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1;}
+  .feedback{
+    margin-top:10px;
+    font-size:.9rem;
+    padding:10px 14px;
+    border-radius:8px;
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.good{background:rgba(63,143,95,.15);border-left:3px solid var(--green);color:#bfe6cf;}
+  .feedback.bad{background:rgba(192,57,43,.15);border-left:3px solid var(--accent);color:#f0b9b2;}
+
+  .marcador{
+    position:sticky;
+    bottom:0;
+    margin-top:24px;
+    background:rgba(30,24,21,.96);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    backdrop-filter:blur(8px);
+  }
+  .marcador strong{color:var(--accent2);font-size:1.2rem;}
+  .barra{
+    flex:1 1 200px;
+    height:8px;
+    background:var(--card2);
+    border-radius:99px;
+    overflow:hidden;
+    min-width:140px;
+  }
+  .barra i{
+    display:block;
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--gold));
+    transition:width .35s;
+  }
+  .marcador button{
+    font-family:system-ui,sans-serif;
+    font-size:.8rem;
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--card2);
+    color:var(--text);
+    cursor:pointer;
+  }
+  .marcador button:hover{border-color:var(--accent2);}
+
+  /* ---------- DATOS CLAVE ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+  }
+  .dato{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .dato small{
+    display:block;
+    font-family:system-ui,sans-serif;
+    font-size:.7rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--accent2);
+    margin-bottom:6px;
+  }
+  .dato p{margin:0;font-size:.95rem;}
+
+  footer{
+    text-align:center;
+    padding:30px 20px 60px;
+    color:var(--muted);
+    font-size:.85rem;
+    border-top:1px solid var(--line);
+  }
+  @media(max-width:600px){
+    .cuerpo{padding:0 16px 20px;}
+    details.cuadro summary{padding:16px;font-size:1.05rem;}
+    .preg{gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BODAS DE <span>SANGRE</span></h1>
+  <p>Federico García Lorca · Guía de estudio por cuadros + test de repaso</p>
+</header>
+
+<nav>
+  <a href="#a1c1">I·1</a>
+  <a href="#a1c2">I·2</a>
+  <a href="#a1c3">I·3</a>
+  <a href="#a2c1">II·1</a>
+  <a href="#a2c2">II·2</a>
+  <a href="#a3c1">III·1</a>
+  <a href="#a3c2">III·2</a>
+  <a href="#clave">Datos clave</a>
+  <a href="#quiz">Test V/F</a>
+</nav>
+
+<main>
+
+<!-- ================= ACTO I ================= -->
+<h2 class="section" id="acto1">ACTO I · Planteamiento</h2>
+<p class="section-sub">Tres cuadros. Ambiente realista. Se presenta el conflicto y los presagios de la tragedia.</p>
+
+<!-- I·1 -->
+<details class="cuadro" id="a1c1" open>
+  <summary><span class="num">I·1</span> Casa de la Madre <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">Es la escena inicial: diálogo entre la <b>Madre</b> y el <b>Novio</b> sobre la boda, con la <b>Vecina</b> como intermediaria. Todo gira en torno a los <b>cuchillos/navajas</b> y a la familia <b>Félix</b>. Si aparece el miedo de la madre a las armas blancas, estás aquí.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>El Novio pide las navajas para la boda</b> y la Madre reacciona con horror: «Los cuchillos, los cuchillos… ¡malditos sean!».</li>
+        <li><span class="clave">Parte clave</span><b>La Vecina revela el pasado de la Novia:</b> mantuvo una relación de tres años con Leonardo, de la familia Félix.</li>
+        <li><span class="clave">Parte clave</span><b>Relato de las muertes:</b> el padre del Novio y su hermano mayor murieron a manos de los Félix. La Madre teme perder a su único hijo vivo.</li>
+        <li><span class="clave">Parte clave</span><b>Aceptación amarga:</b> la Madre acepta la boda, pero no perdona ni olvida.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La honra y la tradición</b><span class="porque">Porque la Madre solo concibe el matrimonio dentro de las normas del pueblo, y el pasado de la Novia con un Félix es una amenaza directa al honor familiar. El «qué dirán» mueve ya a los personajes.</span></li>
+        <li><b>La muerte (como presagio)</b><span class="porque">Porque desde la primera escena los cuchillos anuncian el desenlace y el relato de las muertes pasadas instala la fatalidad: la tragedia no empieza al final, ya estaba ahí.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Prosa con fuerte lirismo</b><span class="porque">Porque los parlamentos de la Madre son casi poéticos: repeticiones obsesivas («cuchillos», «sangre»), imágenes e intensidad emocional que crean un ritmo inquietante.</span></li>
+        <li><b>Lenguaje popular y rural</b><span class="porque">Porque abundan refranes, expresiones coloquiales y personajes con nombres comunes (Madre, Novio, Vecina), lo que da verosimilitud al drama rural y lo acerca al pueblo.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>Las navajas y cuchillos</b><span class="porque">Símbolo de la muerte y la violencia; obsesión de la Madre y anuncio del final trágico.</span></li>
+        <li><b>La sangre</b><span class="porque">Representa el linaje y la familia (la «sangre» de los Félix), pero también el derramamiento y la muerte.</span></li>
+        <li><b>La casa</b><span class="porque">Espacio cerrado que simboliza el encierro, el duelo y la soledad de la Madre frente al mundo exterior.</span></li>
+        <li><b>La tierra / la viña</b><span class="porque">Fertilidad, trabajo y patrimonio: el matrimonio se plantea también como alianza económica entre familias.</span></li>
+        <li><b>Las flores</b><span class="porque">Asociadas a la Novia: belleza y fertilidad, pero también fragilidad y lo que inevitablemente se marchita.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- I·2 -->
+<details class="cuadro" id="a1c2">
+  <summary><span class="num">I·2</span> Casa de Leonardo <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">La acción se traslada a <b>casa de Leonardo</b>. Suena una <b>nana</b> cantada por la <b>Mujer</b> y la <b>Suegra</b>, con el famoso <b>caballo que no quiso el agua</b>. Leonardo está inquieto y celoso al enterarse de la boda de la Novia.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>La nana premonitoria:</b> «Nana, niño, nana, / del caballo grande / que no quiso el agua…» — anuncia la muerte y la huida.</li>
+        <li><span class="clave">Parte clave</span><b>La Suegra reprocha a Leonardo</b> su mal carácter y su pasado; la tensión familiar es evidente.</li>
+        <li><span class="clave">Parte clave</span><b>Leonardo se entera de la boda</b> y reacciona con rabia y desasosiego («¡Callar!»).</li>
+        <li><span class="clave">Parte clave</span><b>La Mujer sospecha:</b> sabe que Leonardo sigue enamorado de la Novia y sufre por ello.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La pasión amorosa</b><span class="porque">Porque el amor de Leonardo por la Novia sigue vivo y ya está rompiendo la armonía de su matrimonio: la pasión se impone a las obligaciones familiares.</span></li>
+        <li><b>El destino / la fatalidad</b><span class="porque">Porque la nana y el caballo funcionan como anuncios: Leonardo aparece ya marcado por un final trágico que él ni siquiera sospecha.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Verso y canción popular</b><span class="porque">Porque la nana introduce lo lírico-popular con ritmo de canción infantil, y ese tono inocente contrasta brutalmente con el presagio de muerte (ironía trágica).</span></li>
+        <li><b>Simbolismo y sugerencia</b><span class="porque">Porque el lenguaje no dice las cosas directamente: sugiere mediante el caballo, el agua y la noche, creando una atmósfera de tensión y misterio.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>El caballo</b><span class="porque">Pasión desbocada y destino trágico; el que «no quiso el agua» es el que no se detiene ante nada y corre hacia la muerte.</span></li>
+        <li><b>El agua</b><span class="porque">Símbolo de vida y de calma: que el caballo la rechace anuncia desgracia y muerte.</span></li>
+        <li><b>La nana / la canción</b><span class="porque">Voz popular que anticipa el destino: la canción de cuna se convierte en presagio fúnebre.</span></li>
+        <li><b>La noche</b><span class="porque">Oscuridad, secreto y deseo oculto; envuelve la intimidad problemática de Leonardo.</span></li>
+        <li><b>El niño (hijo de Leonardo)</b><span class="porque">Representa la vida que continúa y la inocencia amenazada por la pasión destructiva del padre.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- I·3 -->
+<details class="cuadro" id="a1c3">
+  <summary><span class="num">I·3</span> Casa de la Novia <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">La <b>Madre</b> y el <b>Novio</b> visitan la casa de la Novia para acordar la boda con su <b>Padre</b>. La Novia está <b>fría y angustiada</b> y la <b>Criada</b> revela que <b>Leonardo ronda la casa</b>.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>El Padre habla de tierras y viñas:</b> la boda se plantea como alianza económica y de patrimonio.</li>
+        <li><span class="clave">Parte clave</span><b>Frialdad de la Novia:</b> responde con desgana y cierto desprecio; no está ilusionada.</li>
+        <li><span class="clave">Parte clave</span><b>La Criada confiesa</b> que Leonardo ha estado rondando la casa, señal de que la relación no ha terminado.</li>
+        <li><span class="clave">Parte clave</span><b>Se fija la fecha de la boda</b>, a pesar del malestar de la Novia.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La libertad frente a la tradición y el autoritarismo</b><span class="porque">Porque la Novia es tratada casi como un objeto de intercambio: no decide sobre su vida, y el matrimonio lo pactan los padres y la Madre del Novio.</span></li>
+        <li><b>La frustración</b><span class="porque">Porque la Novia acepta un matrimonio que no desea mientras su verdadero deseo (Leonardo) queda reprimido: la imposibilidad de ser feliz ya está instalada.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Diálogo realista y coloquial</b><span class="porque">Porque se habla de tierras, fechas, trabajo y conveniencias con un registro cotidiano que da verosimilitud al drama rural.</span></li>
+        <li><b>Doble sentido y sobreentendidos</b><span class="porque">Porque la Criada y la Novia hablan de Leonardo con medias palabras: lo que no se dice abiertamente genera la tensión dramática.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>El azahar / las flores de novia</b><span class="porque">Virginidad y pureza, pero también máscara de la convención social: la boda como apariencia.</span></li>
+        <li><b>La ventana / la reja</b><span class="porque">Mirada, deseo y encierro: por ahí se asoma y ronda Leonardo, el mundo prohibido.</span></li>
+        <li><b>El río / el agua</b><span class="porque">Deseo y huida, lo que corre libre y no se puede encerrar.</span></li>
+        <li><b>La tierra y la viña</b><span class="porque">Patrimonio, fertilidad y alianza económica: el matrimonio como contrato entre familias.</span></li>
+        <li><b>La casa</b><span class="porque">Encierro y control social sobre la mujer; el espacio donde se decide su vida sin consultarla.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- ================= ACTO II ================= -->
+<h2 class="section" id="acto2">ACTO II · Nudo</h2>
+<p class="section-sub">Dos cuadros. Día de la boda: la tensión amorosa crece hasta la huida y la tragedia.</p>
+
+<!-- II·1 -->
+<details class="cuadro" id="a2c1">
+  <summary><span class="num">II·1</span> Preparación de la boda <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">Mañana de la boda en casa de la Novia. La <b>Criada</b> la viste mientras se canta <b>«¡Despierte la novia!»</b>. Aparece <b>Leonardo</b> y le declara su amor. Después llegan el Novio y los invitados.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>Canción nupcial:</b> «¡Despierte la novia, / que la mañana viene…!» — canto popular que suena irónicamente alegre.</li>
+        <li><span class="clave">Parte clave</span><b>Encuentro Novia–Leonardo:</b> reproches y confesión de que se siguen queriendo; la pasión contenida estalla en palabras.</li>
+        <li><span class="clave">Parte clave</span><b>La Criada comenta</b> la frialdad y la palidez de la Novia: algo va mal.</li>
+        <li><span class="clave">Parte clave</span><b>Llegada de los invitados</b> y del Novio; la Novia sigue mostrándose fría y distante.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La pasión frente a la norma social</b><span class="porque">Porque la Novia y Leonardo confiesan que se siguen amando justo cuando el matrimonio ya es inevitable: el deseo choca con la obligación.</span></li>
+        <li><b>La honra y la apariencia</b><span class="porque">Porque todo debe parecer perfecto ante el pueblo: la boda es un espectáculo social, no la expresión de un sentimiento.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Canciones populares y coros</b><span class="porque">Porque el canto nupcial aporta lirismo y funciona como contraste irónico con la tragedia que se avecina: la alegría de la letra choca con la frialdad de la Novia.</span></li>
+        <li><b>Voz poética y lenguaje simbólico</b><span class="porque">Porque las imágenes de flores, agua y luna en boca de la Novia y la Criada elevan el tono y sugieren lo que los personajes no dicen.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>La corona de azahar</b><span class="porque">Virginidad y pureza, pero también máscara: es el adorno de una boda convencional y no deseada.</span></li>
+        <li><b>Las flores</b><span class="porque">Belleza y fertilidad; su marchitez anuncia la frustración y la esterilidad final.</span></li>
+        <li><b>El río / el agua</b><span class="porque">Deseo que no se puede detener ni encerrar en las normas.</span></li>
+        <li><b>La luna</b><span class="porque">Deseo y presagio de muerte; ya se anuncia el ambiente del desenlace.</span></li>
+        <li><b>La ventana</b><span class="porque">Deseo y huida: la Novia mira hacia fuera, hacia el mundo de Leonardo.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- II·2 -->
+<details class="cuadro" id="a2c2">
+  <summary><span class="num">II·2</span> La boda y la huida <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">Es la <b>celebración de la boda</b>: invitados, cantos, bailes y conversaciones. De pronto, la <b>Mujer de Leonardo</b> anuncia a gritos que <b>la Novia y Leonardo han huido</b>. La <b>Madre</b> ordena la venganza.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>Cantos y bailes populares</b> de la fiesta: el ambiente festivo ocupa buena parte del cuadro.</li>
+        <li><span class="clave">Parte clave</span><b>Conversaciones de los invitados</b> sobre la tierra, el trabajo y el dinero: el trasfondo social del drama rural.</li>
+        <li><span class="clave">Parte clave</span><b>El grito de la Mujer de Leonardo:</b> «¡Se han ido! ¡Se han ido los dos!» — el punto de giro de toda la obra.</li>
+        <li><span class="clave">Parte clave</span><b>La Madre ordena perseguirlos</b> para recuperar el honor familiar; el Novio sale con la navaja.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La honra y la venganza</b><span class="porque">Porque la Madre solo concibe recuperar el honor mediante la sangre: el código del honor rural se impone sobre cualquier otra consideración.</span></li>
+        <li><b>La muerte</b><span class="porque">Porque la boda se convierte en antesala de la muerte: la huida desata la persecución de la que saldrán los dos cadáveres.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Contraste de registros (ironía trágica)</b><span class="porque">Porque los cantos populares alegres se rompen bruscamente con el grito desgarrado de la Mujer de Leonardo: la fiesta se convierte en tragedia.</span></li>
+        <li><b>Prosa tensa, exclamativa e imperativa</b><span class="porque">Porque en el clímax abundan las exclamaciones, las frases breves y las órdenes, lo que acelera la acción y transmite la urgencia de la persecución.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>La sangre</b><span class="porque">Honor, linaje y muerte: la venganza exige sangre y la obra entera gira en torno a ella.</span></li>
+        <li><b>El cuchillo / la navaja</b><span class="porque">Instrumento concreto de la muerte y símbolo de la venganza que se pone en marcha.</span></li>
+        <li><b>El vino</b><span class="porque">Alegría de la celebración que se tiñe de rojo: fiesta y sangre mezcladas.</span></li>
+        <li><b>Las flores</b><span class="porque">Adorno nupcial que se vuelve fúnebre: la vida y la muerte comparten los mismos símbolos.</span></li>
+        <li><b>El caballo</b><span class="porque">Huida y pasión desbocada: es el medio de la escapada de los amantes.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- ================= ACTO III ================= -->
+<h2 class="section" id="acto3">ACTO III · Desenlace</h2>
+<p class="section-sub">Dos cuadros. Ambiente mítico y sobrenatural: aparecen la Luna y la Mendiga (la Muerte).</p>
+
+<!-- III·1 -->
+<details class="cuadro" id="a3c1">
+  <summary><span class="num">III·1</span> El bosque <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">Bosque <b>sobrenatural</b> de noche. Aparecen <b>tres Leñadores</b>, la <b>Luna</b> (un joven) y la <b>Mendiga</b> (la Muerte). Los amantes dialogan y se oyen <b>dos gritos</b>. Si hay personajes míticos, estás en el Acto III.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>Monólogo de la Luna:</b> quiere iluminar el bosque para que la tragedia se cumpla («Yo quiero ser el río…»).</li>
+        <li><span class="clave">Parte clave</span><b>La Mendiga se identifica como la Muerte</b> y guía a los perseguidores hasta los amantes.</li>
+        <li><span class="clave">Parte clave</span><b>Los Leñadores funcionan como coro</b> que comenta la desgracia (influencia de la tragedia griega).</li>
+        <li><span class="clave">Parte clave</span><b>Diálogo Novia–Leonardo</b> sobre su amor y sus consecuencias; después, <b>dos gritos</b> = muerte de Leonardo y del Novio.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La muerte</b><span class="porque">Porque aquí se hace personaje (la Mendiga) y fuerza de la naturaleza (la Luna): la muerte deja de ser un anuncio y se convierte en protagonista.</span></li>
+        <li><b>El destino trágico</b><span class="porque">Porque los personajes no pueden escapar: la naturaleza entera (luna, bosque, mendiga) colabora para que se cumpla la fatalidad, igual que en la tragedia griega.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Verso y tono mítico</b><span class="porque">Porque el cuadro abandona el realismo y usa verso, imágenes surrealistas y símbolos para crear un ambiente ritual y atemporal.</span></li>
+        <li><b>Coro y monólogo (influencia griega)</b><span class="porque">Porque los Leñadores actúan como coro y la Luna tiene un monólogo poético: el lirismo sustituye al diálogo realista.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>La Luna</b><span class="porque">Muerte, deseo y presagio: es un personaje que quiere alumbrar la tragedia para que se cumpla.</span></li>
+        <li><b>La Mendiga</b><span class="porque">Encarnación de la Muerte: el destino implacable que conduce a los personajes a su final.</span></li>
+        <li><b>El bosque</b><span class="porque">Lo salvaje y el inconsciente: el lugar donde se rompen las normas sociales y se consuma la pasión.</span></li>
+        <li><b>La sangre</b><span class="porque">La vida que se derrama; se anuncia de forma inminente el derramamiento final.</span></li>
+        <li><b>La navaja / el cuchillo</b><span class="porque">La muerte física, ya inevitable: se cierra el presagio del primer cuadro.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- III·2 -->
+<details class="cuadro" id="a3c2">
+  <summary><span class="num">III·2</span> Casa de la Madre (final) <span class="arrow">▶</span></summary>
+  <div class="cuerpo">
+
+    <div class="bloque b-reconocer">
+      <h4>Cómo reconocerlo</h4>
+      <p class="reconocer-txt">Se vuelve a la <b>casa de la Madre</b>: <b>estructura circular</b>. La <b>Mendiga</b> cuenta lo sucedido, la <b>Novia</b> confiesa que sigue siendo virgen y pide que la maten, y la <b>Madre</b> queda sola con su dolor. Hay <b>llanto y luto colectivo</b>.</p>
+      <ul class="lista" style="margin-top:12px;">
+        <li><span class="clave">Parte clave</span><b>La Mendiga relata las muertes</b> de Leonardo y del Novio.</li>
+        <li><span class="clave">Parte clave</span><b>La Novia se presenta ante la Madre</b> y afirma que sigue siendo virgen: «estoy limpia y puedo decírtelo».</li>
+        <li><span class="clave">Parte clave</span><b>La Madre rechaza el consuelo</b> y solo quiere quedarse sola para sufrir: «¡Que yo no quiero llanto…!».</li>
+        <li><span class="clave">Parte clave</span><b>Canto fúnebre de las mujeres</b> e <b>hilos rojos</b> que simbolizan la sangre derramada.</li>
+      </ul>
+    </div>
+
+    <div class="bloque b-temas">
+      <h4>Temas que destacan</h4>
+      <ul class="lista">
+        <li><b>La muerte y el sufrimiento de los supervivientes</b><span class="porque">Porque la tragedia no termina con las muertes: los vivos quedan condenados a la soledad y al dolor, que es el verdadero castigo.</span></li>
+        <li><b>La esterilidad y la frustración</b><span class="porque">Porque la Novia queda virgen y sin hijos y la Madre pierde su linaje: el proyecto de fertilidad y continuidad familiar fracasa por completo.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-lengua">
+      <h4>Lenguaje y estilo</h4>
+      <ul class="lista">
+        <li><b>Elegía y canto fúnebre</b><span class="porque">Porque el tono lírico y lloroso de las mujeres cierra la obra con un planto colectivo, muy cercano a la tradición popular del luto.</span></li>
+        <li><b>Frases rotundas y silencios</b><span class="porque">Porque la brevedad y dureza de los parlamentos finales de la Madre concentran el dolor: lo que no se dice pesa tanto como lo que se dice.</span></li>
+      </ul>
+    </div>
+
+    <div class="bloque b-simbolos">
+      <h4>Simbolismos (5)</h4>
+      <ul class="lista">
+        <li><b>Los hilos rojos</b><span class="porque">La sangre derramada y los lazos familiares rotos: el destino tejido con sangre.</span></li>
+        <li><b>La sangre</b><span class="porque">Muerte, honor y esterilidad final: la obra se cierra con la sangre como protagonista.</span></li>
+        <li><b>La casa</b><span class="porque">Soledad y encierro: el dolor que se queda dentro, sin salida.</span></li>
+        <li><b>Las flores marchitas</b><span class="porque">La juventud y el deseo perdidos de la Novia, que se ha quedado sin futuro.</span></li>
+        <li><b>La navaja / el cuchillo</b><span class="porque">Cierra el ciclo de la violencia abierto en el primer cuadro: del miedo a los cuchillos a la muerte por ellos.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</details>
+
+<!-- ================= DATOS CLAVE ================= -->
+<h2 class="section" id="clave">Datos clave para el examen</h2>
+<p class="section-sub">Repaso rápido de la teoría que más se pregunta.</p>
+
+<div class="grid">
+  <div class="dato"><small>Origen</small><p>Basada en el <b>crimen de Níjar</b> (Almería, 23 de julio de 1928): Francisca Cañadas huye con su primo Francisco Montes y el hermano del novio mata a este. Lorca lo leyó en el <b>ABC</b>.</p></div>
+  <div class="dato"><small>Escritura</small><p>La escribió en <b>15 días</b>, tras casi cuatro años dándole vueltas a la noticia.</p></div>
+  <div class="dato"><small>Estreno</small><p><b>8 de marzo de 1933</b>, teatro <b>Beatriz</b> de Madrid. Buenos críticas pero <b>poco éxito</b> de público (37 representaciones).</p></div>
+  <div class="dato"><small>Éxito</small><p>En <b>Argentina</b>, con <b>Lola Membrives</b> (teatro Maipo, Buenos Aires). En España, en 1935, con <b>Margarita Xirgu</b> como la <b>Madre</b>.</p></div>
+  <div class="dato"><small>Género</small><p><b>Tragedia</b> en <b>3 actos y 7 cuadros</b>. Primera parte de una <b>trilogía dramática de la tierra española</b>.</p></div>
+  <div class="dato"><small>Estructura</small><p>Actos I y II: ambiente <b>realista</b>. Acto III: ambiente <b>mítico y sobrenatural</b>. Final <b>circular</b> (vuelve a casa de la Madre).</p></div>
+  <div class="dato"><small>Tema principal</small><p>La <b>frustración</b> (imposibilidad de ser feliz). Después: amor, muerte, honra, destino, libertad vs. tradición.</p></div>
+  <div class="dato"><small>Personajes</small><p><b>Leonardo</b> es el único con nombre propio. Protagonistas: Madre, Novia, Novio, Leonardo. La <b>Mendiga</b> = la Muerte; la <b>Luna</b> = un joven.</p></div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<h2 class="section" id="quiz">Test rápido · Verdadero o Falso</h2>
+<p class="section-sub">20 afirmaciones con las opciones que más caen. Pulsa V o F y comprueba al instante.</p>
+
+<div class="quiz-box" id="quizBox"></div>
+
+<div class="marcador">
+  <div>Aciertos: <strong><span id="aciertos">0</span></strong> / <span id="total">20</span></div>
+  <div class="barra"><i id="progreso"></i></div>
+  <button onclick="reiniciar()">Reiniciar test</button>
+</div>
+
+</main>
+
+<footer>
+  Web de estudio · <em>Bodas de sangre</em>, Federico García Lorca<br>
+  Uso personal de repaso. ¡Mucha suerte en el examen!
+</footer>
+
+<script>
+/* ============ DATOS DEL TEST ============ */
+const PREGUNTAS = [
+  { t:"<em>Bodas de sangre</em> está basada en un hecho real: el crimen de Níjar, ocurrido en Almería en 1928.",
+    r:true, e:"Correcto. Francisca Cañadas huyó con su primo Francisco Montes horas antes de casarse; el hermano del novio mató al primo para limpiar el honor familiar." },
+
+  { t:"Lorca escribió la obra en quince días, después de conocer la noticia a través del periódico ABC.",
+    r:true, e:"Correcto. Mantuvo la historia en la cabeza casi cuatro años y la escribió en tan solo quince días." },
+
+  { t:"El estreno, el 8 de marzo de 1933 en el teatro Beatriz de Madrid, fue un éxito enorme de público.",
+    r:false, e:"Falso. Recibió buenas críticas, pero no tuvo demasiado éxito entre el público madrileño: solo 37 representaciones." },
+
+  { t:"El verdadero éxito de la obra llegó en Argentina, gracias a la actriz Lola Membrives.",
+    r:true, e:"Correcto. Triunfó en el teatro Maipo de Buenos Aires con Lola Membrives." },
+
+  { t:"En 1935 Margarita Xirgu interpretó a la Novia en Barcelona.",
+    r:false, e:"Falso. Margarita Xirgu interpretó a la MADRE en el teatro Principal Palace de Barcelona (1935)." },
+
+  { t:"Lorca declaró que <em>Bodas de sangre</em> era la primera parte de una trilogía dramática de la tierra española.",
+    r:true, e:"Correcto. Lo afirmó en una entrevista de 1933." },
+
+  { t:"La obra se estructura en tres actos y siete cuadros.",
+    r:true, e:"Correcto. Acto I: 3 cuadros; Acto II: 2 cuadros; Acto III: 2 cuadros." },
+
+  { t:"Los dos primeros actos transcurren en un ambiente mítico y sobrenatural, y el tercero es realista.",
+    r:false, e:"Falso. Es al revés: los actos I y II son realistas y el III introduce lo mítico y sobrenatural." },
+
+  { t:"Leonardo es el único personaje de la obra con nombre propio.",
+    r:true, e:"Correcto. El resto son Madre, Novio, Novia, Vecina, Criada, Mendiga, Luna, etc." },
+
+  { t:"La Mendiga simboliza la Muerte y la Luna está representada por un joven.",
+    r:true, e:"Correcto. Ambas aparecen en el cuadro primero del Acto III, en el bosque." },
+
+  { t:"Al final mueren Leonardo y el Novio, y la Novia afirma que sigue siendo virgen.",
+    r:true, e:"Correcto. Los dos hombres se matan con navajas y la Novia regresa para decírselo a la Madre." },
+
+  { t:"La Madre perdona a la Novia y le permite quedarse a vivir con ella.",
+    r:false, e:"Falso. La Madre no la perdona: la Novia pide que la mate y la Madre solo quiere quedarse sola con su dolor." },
+
+  { t:"En el segundo cuadro del Acto I, la Mujer y la Suegra de Leonardo cantan una nana premonitoria.",
+    r:true, e:"Correcto. Es la famosa nana del caballo que no quiso el agua." },
+
+  { t:"Como en la tragedia griega clásica, los personajes son castigados por los dioses.",
+    r:false, e:"Falso. Lorca adapta el modelo: no hay dioses, sino la propia Muerte (la Mendiga) y fuerzas naturales como la Luna y la tierra." },
+
+  { t:"El tema que destaca por encima de todos en la obra es la frustración, es decir, la imposibilidad de conseguir la felicidad.",
+    r:true, e:"Correcto. La frustración engloba el amor imposible, la maternidad frustrada y la libertad negada." },
+
+  { t:"En el desenlace, la Luna y la Mendiga ayudan a los amantes a escapar de sus perseguidores.",
+    r:false, e:"Falso. Hacen lo contrario: intervienen para que los amantes sean encontrados y se cumpla la tragedia." },
+
+  { t:"El título une dos ideas contrarias: las bodas (unión, amor, fertilidad) y la sangre (muerte, violencia, esterilidad).",
+    r:true, e:"Correcto. Es una de las claves interpretativas de la obra." },
+
+  { t:"La Mujer de Leonardo anuncia durante la celebración de la boda que la Novia y Leonardo han huido juntos.",
+    r:true, e:"Correcto. Su grito es el punto de giro que desencadena la persecución y la tragedia." },
+
+  { t:"<em>Bodas de sangre</em> fue la primera obra teatral estrenada de Lorca.",
+    r:false, e:"Falso. La primera fue <em>El maleficio de la mariposa</em> (1920), que resultó un fracaso." },
+
+  { t:"Las navajas y los cuchillos aparecen ya en el primer cuadro como símbolo de muerte y presagio trágico.",
+    r:true, e:"Correcto. La obsesión de la Madre por los cuchillos abre la obra y anticipa el final con las navajas." }
+];
+
+/* ============ RENDER ============ */
+const box = document.getElementById('quizBox');
+let aciertos = 0;
+let respondidas = 0;
+
+function pintar(){
+  box.innerHTML = '';
+  aciertos = 0;
+  respondidas = 0;
+  actualizarMarcador();
+
+  PREGUNTAS.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'preg';
+    div.innerHTML = `
+      <div class="pnum">${i+1}</div>
+      <div class="ptext">
+        <p>${p.t}</p>
+        <div class="btns">
+          <button data-val="true">Verdadero</button>
+          <button data-val="false">Falso</button>
+        </div>
+        <div class="feedback"></div>
+      </div>`;
+    const [btnV, btnF] = div.querySelectorAll('.btns button');
+    const fb = div.querySelector('.feedback');
+
+    function responder(valor, botonPulsado){
+      if (div.dataset.respondida === '1') return;
+      div.dataset.respondida = '1';
+
+      const acierto = (valor === p.r);
+      if (acierto) { aciertos++; botonPulsado.classList.add('ok'); }
+      else { botonPulsado.classList.add('ko'); }
+
+      // marcar también la correcta si falló
+      if (!acierto) {
+        (p.r ? btnV : btnF).classList.add('ok');
+      }
+
+      fb.className = 'feedback show ' + (acierto ? 'good' : 'bad');
+      fb.innerHTML = (acierto ? '✅ <b>¡Correcto!</b> ' : '❌ <b>Incorrecto.</b> La respuesta correcta es <b>' + (p.r ? 'VERDADERO' : 'FALSO') + '</b>. ') + p.e;
+
+      respondidas++;
+      actualizarMarcador();
+    }
+
+    btnV.addEventListener('click', () => responder(true, btnV));
+    btnF.addEventListener('click', () => responder(false, btnF));
+
+    box.appendChild(div);
+  });
+}
+
+function actualizarMarcador(){
+  document.getElementById('aciertos').textContent = aciertos;
+  document.getElementById('total').textContent = PREGUNTAS.length;
+  const pct = (respondidas / PREGUNTAS.length) * 100;
+  document.getElementById('progreso').style.width = pct + '%';
+}
+
+function reiniciar(){
+  pintar();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+pintar();
+</script>
+
+</body>
+</html>
